@@ -1,69 +1,1364 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  Calendar,
+  Clock,
+  Video,
+  Check,
+  X,
+  ChevronDown,
+  Play,
+  Gift,
+  Sparkles,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  WEBINAR_TARGET_DATE,
+  SECTION_1_HERO,
+  SECTION_2_DETAILS,
+  SECTION_3_SPEAKER,
+  SECTION_4_ROADMAPS,
+  SECTION_5_TECH_STACK,
+  SECTION_6_UNCOMFORTABLE_TRUTH,
+  SECTION_7_WHY_STUCK,
+  SECTION_8_NIGHT_QUESTIONS,
+  SECTION_9_AI_CHANGING_JOBS,
+  SECTION_10_SPEAKER_VIDEO,
+  SECTION_11_DISCOVER,
+  SECTION_12_MATHS_CODING,
+  SECTION_13_STARTING_POINT,
+  SECTION_14_CAREER_LADDER,
+  SECTION_15_PROJECTS,
+  SECTION_16_INTERVIEWS,
+  SECTION_17_INSTRUCTOR,
+  SECTION_18_TIMELINE,
+  SECTION_19_TRACK_RECORD,
+  SECTION_20_STORIES,
+  SECTION_21_FOR_YOU,
+  SECTION_22_FAQ,
+  SECTION_23_TWO_CHOICES,
+  SECTION_24_FINAL_CTA,
+  SECTION_25_BONUSES,
+  SECTION_26_TRUST,
+  SECTION_27_SECURE_SEAT,
+  SECTION_28_FORM,
+  SECTION_29_STICKY_BAR,
+} from "@/data/webinarContent";
+import RegistrationForm from "@/components/RegistrationForm";
+import RegistrationModal from "@/components/RegistrationModal";
+
+interface TimeLeft {
+  days: string;
+  hours: string;
+  minutes: string;
+  seconds: string;
+}
+
+function getTimeLeft(): TimeLeft {
+  const diff = Math.max(
+    0,
+    new Date(WEBINAR_TARGET_DATE).getTime() - Date.now()
+  );
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+  return {
+    days: String(days).padStart(2, "0"),
+    hours: String(hours).padStart(2, "0"),
+    minutes: String(minutes).padStart(2, "0"),
+    seconds: String(seconds).padStart(2, "0"),
+  };
+}
+
+function PrimaryCtaButton({
+  label,
+  onClick,
+  className = "",
+}: {
+  label: string;
+  onClick: () => void;
+  className?: string;
+}) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <button
+      type="button"
+      onClick={onClick}
+      className={`flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7A42BE] to-[#5B2D90] px-6 py-3.5 text-sm font-extrabold tracking-wide text-white shadow-[0_10px_28px_rgba(91,45,144,0.45)] transition hover:brightness-110 active:scale-[0.99] sm:text-base ${className}`}
+    >
+      <span className="text-center">{label}</span>
+      <ArrowRight className="h-4 w-4 shrink-0" />
+    </button>
+  );
+}
+
+const CONTAINER = "mx-auto w-full max-w-[1160px] px-4 sm:px-6 lg:px-10";
+
+export default function WebinarLandingPage() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [videoNoticeOpen, setVideoNoticeOpen] = useState(false);
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => getTimeLeft());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft(getTimeLeft());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
+
+  return (
+    <div className="min-h-dvh bg-[#0B1F3A] pb-28 md:pb-32">
+      <main className="w-full overflow-x-clip">
+        {/* ============================================================ */}
+        {/* 1 & 2. TOP RIBBON, HERO + WEBINAR DETAILS (DARK NAVY)        */}
+        {/* ============================================================ */}
+        <div className="bg-[#0B1F3A] text-white">
+          {/* Scrolling top ribbon with safe-area top padding */}
+          <div className="overflow-hidden border-b border-white/10 bg-[#5B2D90] pt-[env(safe-area-inset-top)]">
+            <div className="py-2">
+              <div className="animate-marquee text-xs font-semibold tracking-wide text-white sm:text-sm">
+                <span className="px-4">{SECTION_1_HERO.ribbon}</span>
+                <span className="px-4" aria-hidden="true">
+                  {SECTION_1_HERO.ribbon}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className={`${CONTAINER} grid grid-cols-1 items-center gap-8 pb-8 pt-7 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:py-12`}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            {/* 1. HERO */}
+            <section className="min-w-0 text-center lg:text-left">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7A42BE]/50 bg-[#5B2D90]/25 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#D8B4FE]">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#A855F7]" />
+                {SECTION_1_HERO.tag}
+              </span>
+
+              <h1 className="mt-4 text-[clamp(1.75rem,4.5vw,3.35rem)] font-extrabold leading-[1.15] tracking-tight text-white">
+                AI &amp; Machine Learning{" "}
+                <span className="text-[#C084FC]">Career Masterclass</span>
+              </h1>
+
+              <p className="mx-auto mt-3 max-w-[70ch] text-sm font-medium leading-relaxed text-slate-300 sm:text-base lg:mx-0 lg:text-lg">
+                {SECTION_1_HERO.subheadline}
+              </p>
+
+              <div className="mt-6 lg:max-w-[360px]">
+                <PrimaryCtaButton
+                  label={SECTION_1_HERO.button}
+                  onClick={openModal}
+                />
+              </div>
+
+              <div className="mt-3 flex justify-center lg:justify-start">
+                <span className="inline-block rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-amber-300">
+                  {SECTION_1_HERO.badge}
+                </span>
+              </div>
+            </section>
+
+            {/* 2. WEBINAR DETAILS CARD */}
+            <section className="min-w-0">
+              <div className="rounded-[18px] border border-white/15 bg-[#12294A] p-4 text-white shadow-lg sm:p-6">
+                <div className="flex items-baseline justify-between border-b border-white/10 pb-4">
+                  <span className="text-xs font-bold uppercase tracking-[0.12em] text-slate-300">
+                    Price:
+                  </span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-3xl font-extrabold text-[#C084FC]">
+                      {SECTION_2_DETAILS.price}
+                    </span>
+                    <span className="text-base font-semibold text-slate-400 line-through">
+                      {SECTION_2_DETAILS.originalPrice}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid grid-cols-2 gap-2.5 text-sm sm:gap-3">
+                  <div className="flex min-w-0 items-start gap-2 rounded-xl bg-[#0B1F3A]/70 p-3">
+                    <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#C084FC]" />
+                    <div className="min-w-0">
+                      <div className="text-xs text-slate-400">
+                        {SECTION_2_DETAILS.dateLabel}
+                      </div>
+                      <div className="font-bold text-white break-words">
+                        {SECTION_2_DETAILS.dateValue}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex min-w-0 items-start gap-2 rounded-xl bg-[#0B1F3A]/70 p-3">
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#C084FC]" />
+                    <div className="min-w-0">
+                      <div className="text-xs text-slate-400">
+                        {SECTION_2_DETAILS.timeLabel}
+                      </div>
+                      <div className="font-bold text-white break-words">
+                        {SECTION_2_DETAILS.timeValue}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex min-w-0 items-start gap-2 rounded-xl bg-[#0B1F3A]/70 p-3">
+                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#C084FC]" />
+                    <div className="min-w-0">
+                      <div className="text-xs text-slate-400">
+                        {SECTION_2_DETAILS.durationLabel}
+                      </div>
+                      <div className="font-bold text-white break-words">
+                        {SECTION_2_DETAILS.durationValue}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex min-w-0 items-start gap-2 rounded-xl bg-[#0B1F3A]/70 p-3">
+                    <Video className="mt-0.5 h-4 w-4 shrink-0 text-[#C084FC]" />
+                    <div className="min-w-0">
+                      <div className="text-xs text-slate-400">
+                        {SECTION_2_DETAILS.platformLabel}
+                      </div>
+                      <div className="font-bold text-white break-words">
+                        {SECTION_2_DETAILS.platformValue}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-5 border-t border-white/10 pt-4 text-center">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#D8B4FE]">
+                    {SECTION_2_DETAILS.countdownLabel}
+                  </p>
+                  <div className="mt-3 grid grid-cols-4 gap-1.5 sm:gap-2.5">
+                    {[
+                      { val: timeLeft.days, label: "Days" },
+                      { val: timeLeft.hours, label: "Hours" },
+                      { val: timeLeft.minutes, label: "Minutes" },
+                      { val: timeLeft.seconds, label: "Seconds" },
+                    ].map((unit) => (
+                      <div
+                        key={unit.label}
+                        className="min-w-0 rounded-xl border border-white/10 bg-[#0B1F3A] px-1 py-2 sm:px-2 sm:py-2.5"
+                      >
+                        <div className="text-lg font-extrabold tabular-nums text-white sm:text-2xl">
+                          {unit.val}
+                        </div>
+                        <div className="mt-0.5 truncate text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                          {unit.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
+
+        {/* ============================================================ */}
+        {/* 3. SPEAKER CARD (DARK NAVY)                                  */}
+        {/* ============================================================ */}
+        <section className="bg-[#0B1F3A] pb-10 text-white">
+          <div className={CONTAINER}>
+            <div className="rounded-[18px] border border-white/15 bg-[#12294A] p-5 text-white lg:flex lg:items-center lg:justify-between lg:gap-6">
+              <div className="flex items-center gap-4">
+                <div
+                  aria-hidden="true"
+                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7A42BE] to-[#5B2D90] text-xl font-extrabold text-white shadow-md"
+                >
+                  TL
+                </div>
+                <div className="min-w-0">
+                  <h2 className="text-lg font-extrabold text-white sm:text-xl">
+                    {SECTION_3_SPEAKER.name}
+                  </h2>
+                  <p className="mt-1 max-w-[70ch] text-sm leading-relaxed text-slate-300">
+                    {SECTION_3_SPEAKER.subtitle}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-2 lg:mt-0 lg:justify-end">
+                {SECTION_3_SPEAKER.chips.map((chip) => (
+                  <span
+                    key={chip}
+                    className="rounded-full border border-[#7A42BE]/40 bg-[#0B1F3A] px-3 py-1 text-xs font-semibold text-[#E9D5FF]"
+                  >
+                    {chip}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 4. FOUR HIGH-PAYING AI CAREER ROADMAPS (LIGHT)               */}
+        {/* ============================================================ */}
+        <section className="fade-in-section bg-[#F8F7FC] py-10 text-[#0B1F3A] lg:py-14">
+          <div className={CONTAINER}>
+            <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5B2D90]">
+              {SECTION_4_ROADMAPS.label}
+            </span>
+            <h2 className="mt-2 text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_4_ROADMAPS.headline}
+            </h2>
+            <p className="mt-1.5 max-w-[70ch] text-sm font-medium text-slate-600 sm:text-base">
+              {SECTION_4_ROADMAPS.subline}
+            </p>
+
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {SECTION_4_ROADMAPS.cards.map((card) => (
+                <div
+                  key={card.title}
+                  className="min-w-0 rounded-[18px] border border-slate-200/80 bg-white p-5 shadow-xs"
+                >
+                  <div className="flex items-start gap-3 lg:flex-col">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#5B2D90] text-xs font-extrabold text-white">
+                      {card.num}
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-extrabold text-[#0B1F3A] sm:text-base">
+                        {card.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                        {card.desc}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 rounded-[18px] border border-[#5B2D90]/25 bg-gradient-to-br from-[#0B1F3A] to-[#1A143B] p-5 text-white shadow-md sm:p-6">
+              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#D8B4FE]">
+                {SECTION_4_ROADMAPS.unlockTitle}
+              </p>
+              <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-slate-200 sm:text-base">
+                {SECTION_4_ROADMAPS.unlockBody}
+              </p>
+              <p className="mt-3 max-w-[70ch] border-t border-white/15 pt-3 text-sm leading-relaxed text-slate-300">
+                <strong className="text-white">
+                  {SECTION_4_ROADMAPS.unlockNoteLead}
+                </strong>{" "}
+                {SECTION_4_ROADMAPS.unlockNoteBody}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 5. TOOLS AND SKILLS (LIGHT WHITE)                            */}
+        {/* ============================================================ */}
+        <section className="bg-white py-10 text-[#0B1F3A] lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_5_TECH_STACK.headline}
+            </h2>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {SECTION_5_TECH_STACK.groups.map((group) => (
+                <div
+                  key={group.label}
+                  className="min-w-0 rounded-[18px] border border-slate-200 bg-[#F8F7FC] p-5"
+                >
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#5B2D90]">
+                    {group.label}
+                  </h3>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-[#0B1F3A] sm:text-sm"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 6. THE UNCOMFORTABLE TRUTH (DARK NAVY)                       */}
+        {/* ============================================================ */}
+        <section className="bg-[#0B1F3A] py-10 text-white lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_6_UNCOMFORTABLE_TRUTH.title}
+            </h2>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {SECTION_6_UNCOMFORTABLE_TRUTH.cards.map((card) => (
+                <div
+                  key={card.lead}
+                  className="min-w-0 rounded-[18px] border border-white/10 bg-[#12294A] p-5"
+                >
+                  <p className="max-w-[70ch] text-sm leading-relaxed text-slate-200 sm:text-base">
+                    <strong className="text-[#C084FC]">{card.lead}</strong>{" "}
+                    {card.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-6 max-w-[70ch] text-sm font-semibold leading-relaxed text-slate-200 sm:text-base">
+              {SECTION_6_UNCOMFORTABLE_TRUTH.bridgeLine}
+            </p>
+
+            <div className="mt-5 max-w-[420px]">
+              <PrimaryCtaButton
+                label={SECTION_6_UNCOMFORTABLE_TRUTH.button}
+                onClick={openModal}
+              />
+            </div>
+
+            <p className="mt-3 text-xs font-medium text-slate-400 sm:text-sm">
+              {SECTION_6_UNCOMFORTABLE_TRUTH.meta}
+            </p>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 7. WHY ARE YOU STUCK? (LIGHT)                                */}
+        {/* ============================================================ */}
+        <section className="bg-[#F8F7FC] py-10 text-[#0B1F3A] lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_7_WHY_STUCK.headline}
+            </h2>
+            <p className="mt-2 max-w-[70ch] text-sm text-slate-600 sm:text-base">
+              {SECTION_7_WHY_STUCK.subline}
+            </p>
+
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {SECTION_7_WHY_STUCK.cards.map((card) => (
+                <div
+                  key={card.title}
+                  className="flex min-w-0 flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-5 shadow-xs"
+                >
+                  <div>
+                    <h3 className="text-sm font-extrabold text-[#5B2D90] sm:text-base">
+                      {card.num} {card.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-700">
+                      {card.body}
+                    </p>
+                  </div>
+                  <p className="mt-3 rounded-xl bg-[#F8F7FC] px-3 py-2.5 text-sm leading-relaxed text-[#0B1F3A]">
+                    <strong className="text-[#5B2D90]">Result:</strong>{" "}
+                    {card.result}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 8. THE QUESTIONS THAT KEEP YOU UP AT NIGHT (DARK NAVY)       */}
+        {/* ============================================================ */}
+        <section className="bg-[#0B1F3A] py-10 text-white lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_8_NIGHT_QUESTIONS.title}
+            </h2>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+              {SECTION_8_NIGHT_QUESTIONS.items.map((item) => (
+                <div
+                  key={item.who}
+                  className="min-w-0 rounded-[18px] border border-white/10 bg-[#12294A] p-5"
+                >
+                  <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
+                    <strong className="text-[#C084FC]">{item.who}</strong>{" "}
+                    {item.question}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 rounded-[18px] border border-[#7A42BE]/40 bg-[#5B2D90]/20 p-6 text-center">
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-300">
+                {SECTION_8_NIGHT_QUESTIONS.answerPrefix}
+              </p>
+              <p className="mt-1 text-4xl font-extrabold text-[#C084FC] sm:text-5xl">
+                {SECTION_8_NIGHT_QUESTIONS.answerBig}
+              </p>
+              <p className="mx-auto mt-2 max-w-[70ch] text-sm font-semibold text-white sm:text-base">
+                {SECTION_8_NIGHT_QUESTIONS.answerRest}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 9. AI IS NOT TAKING JOBS, IT'S CHANGING THEM (LIGHT)         */}
+        {/* ============================================================ */}
+        <section className="bg-white py-10 text-[#0B1F3A] lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_9_AI_CHANGING_JOBS.headline}
+            </h2>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="min-w-0 rounded-[18px] border border-rose-200 bg-rose-50/70 p-5">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-rose-700">
+                  {SECTION_9_AI_CHANGING_JOBS.automatedTitle}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+                  {SECTION_9_AI_CHANGING_JOBS.automatedText}
+                </p>
+              </div>
+
+              <div className="min-w-0 rounded-[18px] border border-[#5B2D90]/25 bg-[#F8F7FC] p-5">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#5B2D90]">
+                  {SECTION_9_AI_CHANGING_JOBS.growingTitle}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+                  {SECTION_9_AI_CHANGING_JOBS.growingText}
+                </p>
+              </div>
+            </div>
+
+            <p className="mt-5 max-w-[70ch] rounded-[18px] border border-slate-200 bg-[#F8F7FC] p-5 text-sm font-semibold leading-relaxed text-[#0B1F3A] sm:text-base">
+              <strong className="text-[#5B2D90]">Message:</strong>{" "}
+              {SECTION_9_AI_CHANGING_JOBS.message}
+            </p>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 10. MESSAGE FROM THE SPEAKER (DARK NAVY)                     */}
+        {/* ============================================================ */}
+        <section className="bg-[#0B1F3A] py-10 text-white lg:py-14">
+          <div className={CONTAINER}>
+            <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#D8B4FE]">
+              {SECTION_10_SPEAKER_VIDEO.label}
+            </span>
+            <h2 className="mt-2 max-w-[70ch] text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_10_SPEAKER_VIDEO.headline}
+            </h2>
+
+            <div className="mt-6 grid grid-cols-1 items-center gap-6 lg:grid-cols-2">
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setVideoNoticeOpen((prev) => !prev)}
+                  className="flex min-h-[200px] w-full cursor-pointer flex-col items-center justify-center rounded-[18px] border border-white/15 bg-[#12294A] px-5 py-12 text-center transition hover:border-[#7A42BE]"
+                >
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-[#7A42BE] to-[#5B2D90] text-white shadow-lg">
+                    <Play className="ml-0.5 h-6 w-6 fill-current" />
+                  </span>
+                  <span className="mt-3 text-sm font-semibold text-slate-300">
+                    {SECTION_10_SPEAKER_VIDEO.videoPlaceholder}
+                  </span>
+                </button>
+                {videoNoticeOpen && (
+                  <p className="mt-2 text-center text-xs text-[#D8B4FE]">
+                    {SECTION_10_SPEAKER_VIDEO.videoPlaceholder}
+                  </p>
+                )}
+              </div>
+
+              <div className="rounded-[18px] border border-white/10 bg-[#12294A] p-5 sm:p-6">
+                <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
+                  <strong className="text-white">
+                    {SECTION_10_SPEAKER_VIDEO.outcomesLead}
+                  </strong>{" "}
+                  {SECTION_10_SPEAKER_VIDEO.outcomesSub}
+                </p>
+
+                <ul className="mt-4 space-y-2.5">
+                  {SECTION_10_SPEAKER_VIDEO.outcomes.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm text-slate-200 sm:text-base"
+                    >
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#C084FC]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-6 max-w-[420px]">
+              <PrimaryCtaButton
+                label={SECTION_10_SPEAKER_VIDEO.button}
+                onClick={openModal}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 11. WHAT YOU'LL DISCOVER (LIGHT)                             */}
+        {/* ============================================================ */}
+        <section className="bg-[#F8F7FC] py-10 text-[#0B1F3A] lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_11_DISCOVER.title}
+            </h2>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {SECTION_11_DISCOVER.parts.map((part) => (
+                <div
+                  key={part.title}
+                  className="min-w-0 rounded-[18px] border border-slate-200 bg-white p-5 shadow-xs"
+                >
+                  <h3 className="text-sm font-extrabold text-[#5B2D90] sm:text-base">
+                    {part.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+                    {part.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 12. HOW MUCH MATHS AND CODING DO YOU REALLY NEED? (LIGHT)    */}
+        {/* ============================================================ */}
+        <section className="bg-white py-10 text-[#0B1F3A] lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_12_MATHS_CODING.headline}
+            </h2>
+            <p className="mt-2 max-w-[70ch] text-sm text-slate-600 sm:text-base">
+              {SECTION_12_MATHS_CODING.subline}
+            </p>
+
+            <div className="mt-5 w-full overflow-x-auto rounded-[18px] border border-slate-200">
+              <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="bg-[#0B1F3A] text-white">
+                    {SECTION_12_MATHS_CODING.headers.map((header) => (
+                      <th key={header} className="px-4 py-3.5 font-bold">
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {SECTION_12_MATHS_CODING.rows.map((row, idx) => (
+                    <tr
+                      key={row[0]}
+                      className={idx % 2 === 0 ? "bg-white" : "bg-[#F8F7FC]"}
+                    >
+                      <td className="border-t border-slate-200 px-4 py-3.5 font-bold text-[#0B1F3A]">
+                        {row[0]}
+                      </td>
+                      {row.slice(1).map((cell, i) => (
+                        <td
+                          key={`${row[0]}-${i}`}
+                          className="border-t border-slate-200 px-4 py-3.5 text-slate-700"
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p className="mt-4 max-w-[70ch] text-sm leading-relaxed text-slate-600">
+              <strong className="text-[#0B1F3A]">Note under table:</strong>{" "}
+              {SECTION_12_MATHS_CODING.note}
+            </p>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 13. YOUR STARTING POINT DECIDES YOUR ROADMAP (DARK NAVY)     */}
+        {/* ============================================================ */}
+        <section className="bg-[#0B1F3A] py-10 text-white lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_13_STARTING_POINT.headline}
+            </h2>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+              {SECTION_13_STARTING_POINT.cards.map((card) => (
+                <div
+                  key={card.title}
+                  className="min-w-0 rounded-[18px] border border-white/10 bg-[#12294A] p-5"
+                >
+                  <h3 className="text-sm font-extrabold text-[#C084FC] sm:text-base">
+                    {card.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-200">
+                    {card.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-6 text-center text-sm font-bold text-[#D8B4FE] sm:text-base">
+              {SECTION_13_STARTING_POINT.closingLine}
+            </p>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 14. ENTRY ROLES: THE HONEST CAREER LADDER (LIGHT)            */}
+        {/* ============================================================ */}
+        <section className="bg-[#F8F7FC] py-10 text-[#0B1F3A] lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_14_CAREER_LADDER.headline}
+            </h2>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
+              {SECTION_14_CAREER_LADDER.steps.map((step) => (
+                <div
+                  key={step.label}
+                  className="min-w-0 rounded-[18px] border border-slate-200 bg-white p-5 shadow-xs"
+                >
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#5B2D90]">
+                    {step.label}
+                  </h3>
+                  <p className="mt-2 text-sm font-semibold leading-relaxed text-[#0B1F3A] sm:text-base">
+                    {step.roles}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-5 max-w-[70ch] text-sm leading-relaxed text-slate-700 sm:text-base">
+              {SECTION_14_CAREER_LADDER.closingLine}
+            </p>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 15. PROJECTS THAT GET YOU SHORTLISTED (LIGHT WHITE)          */}
+        {/* ============================================================ */}
+        <section className="bg-white py-10 text-[#0B1F3A] lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_15_PROJECTS.headline}
+            </h2>
+            <p className="mt-2 text-sm font-bold text-[#5B2D90] sm:text-base">
+              {SECTION_15_PROJECTS.subheading}
+            </p>
+
+            <ol className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+              {SECTION_15_PROJECTS.projects.map((project, idx) => (
+                <li
+                  key={project}
+                  className="flex min-w-0 items-center gap-3 rounded-[18px] border border-slate-200 bg-[#F8F7FC] px-4 py-3.5 text-sm font-semibold text-[#0B1F3A] sm:text-base"
+                >
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#5B2D90] text-xs font-extrabold text-white">
+                    {idx + 1}
+                  </span>
+                  <span className="min-w-0 break-words">{project}</span>
+                </li>
+              ))}
+            </ol>
+
+            <p className="mt-5 max-w-[70ch] text-sm leading-relaxed text-slate-700 sm:text-base">
+              {SECTION_15_PROJECTS.closingLine}
+            </p>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 16. WHAT AI/ML INTERVIEWS REALLY TEST (DARK NAVY)            */}
+        {/* ============================================================ */}
+        <section className="bg-[#0B1F3A] py-10 text-white lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_16_INTERVIEWS.headline}
+            </h2>
+
+            <ul className="mt-5 grid grid-cols-1 gap-3 rounded-[18px] border border-white/10 bg-[#12294A] p-5 md:grid-cols-2">
+              {SECTION_16_INTERVIEWS.bullets.map((bullet) => (
+                <li
+                  key={bullet}
+                  className="flex items-start gap-2.5 text-sm text-slate-200 sm:text-base"
+                >
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#C084FC]" />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-4 max-w-[70ch] text-sm font-medium text-slate-300 sm:text-base">
+              {SECTION_16_INTERVIEWS.closingLine}
+            </p>
+
+            <div className="mt-5 max-w-[420px]">
+              <PrimaryCtaButton
+                label={SECTION_16_INTERVIEWS.button}
+                onClick={openModal}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 17. MEET YOUR INSTRUCTOR (LIGHT)                             */}
+        {/* ============================================================ */}
+        <section className="bg-[#F8F7FC] py-10 text-[#0B1F3A] lg:py-14">
+          <div className={CONTAINER}>
+            <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5B2D90]">
+              {SECTION_17_INSTRUCTOR.label}
+            </span>
+            <h2 className="mt-2 text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_17_INSTRUCTOR.headline}
+            </h2>
+
+            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[260px_1fr]">
+              {/* Instructor Avatar Card */}
+              <div className="flex flex-col items-center justify-center rounded-[18px] border border-slate-200 bg-white p-6 text-center shadow-xs">
+                <div
+                  aria-hidden="true"
+                  className="flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-[#7A42BE] to-[#5B2D90] text-3xl font-extrabold text-white shadow-md"
+                >
+                  TL
+                </div>
+                <p className="mt-4 text-base font-extrabold text-[#0B1F3A]">
+                  {SECTION_3_SPEAKER.name}
+                </p>
+                <p className="mt-1 text-xs font-semibold text-[#5B2D90]">
+                  TechLearns
+                </p>
+              </div>
+
+              <div className="min-w-0 rounded-[18px] border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+                <p className="max-w-[70ch] text-sm leading-relaxed text-slate-700 sm:text-base">
+                  <strong className="text-[#0B1F3A]">
+                    {SECTION_17_INSTRUCTOR.achievementsLead}
+                  </strong>{" "}
+                  {SECTION_17_INSTRUCTOR.achievementsBody}
+                </p>
+
+                <h3 className="mt-5 text-sm font-extrabold text-[#0B1F3A] sm:text-base">
+                  {SECTION_17_INSTRUCTOR.educationHeading}
+                </h3>
+                <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-slate-700 sm:text-base">
+                  {SECTION_17_INSTRUCTOR.educationBullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+
+                <h3 className="mt-5 text-sm font-extrabold text-[#0B1F3A] sm:text-base">
+                  {SECTION_17_INSTRUCTOR.doneHeading}
+                </h3>
+                <ul className="mt-3 space-y-2">
+                  {SECTION_17_INSTRUCTOR.notItems.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm text-slate-600 sm:text-base"
+                    >
+                      <X className="mt-1 h-4 w-4 shrink-0 text-rose-500" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                  {SECTION_17_INSTRUCTOR.yesItems.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm font-medium text-[#0B1F3A] sm:text-base"
+                    >
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#5B2D90]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <p className="mt-5 max-w-[70ch] text-sm font-semibold leading-relaxed text-[#0B1F3A] sm:text-base">
+              {SECTION_17_INSTRUCTOR.closingLine}
+            </p>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 18. HE BUILT TECHLEARNS FROM ZERO (TIMELINE) (DARK NAVY)     */}
+        {/* ============================================================ */}
+        <section className="bg-[#0B1F3A] py-10 text-white lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_18_TIMELINE.title}
+            </h2>
+
+            <div className="mt-6 max-w-[760px] space-y-4 border-l-2 border-[#7A42BE] pl-5">
+              {SECTION_18_TIMELINE.events.map((ev, idx) => (
+                <div
+                  key={`${ev.year}-${idx}`}
+                  className="relative rounded-[18px] border border-white/10 bg-[#12294A] p-4 sm:p-5"
+                >
+                  <span className="absolute -left-[27px] top-5 h-3 w-3 rounded-full border-2 border-[#0B1F3A] bg-[#C084FC]" />
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#C084FC]">
+                    {ev.year}
+                  </div>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-200 sm:text-base">
+                    {ev.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 max-w-[760px] rounded-[18px] border border-[#7A42BE]/40 bg-[#5B2D90]/20 p-5 sm:p-6">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#D8B4FE]">
+                {SECTION_18_TIMELINE.quoteLabel}
+              </p>
+              <p className="mt-2 text-sm italic leading-relaxed text-white sm:text-base">
+                {SECTION_18_TIMELINE.quoteText}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 19. TRACK RECORD THAT SPEAKS (LIGHT)                         */}
+        {/* ============================================================ */}
+        <section className="bg-white py-10 text-[#0B1F3A] lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_19_TRACK_RECORD.title}
+            </h2>
+            <p className="mt-1 text-sm font-semibold text-slate-500">
+              {SECTION_19_TRACK_RECORD.disclaimer}
+            </p>
+
+            <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+              {SECTION_19_TRACK_RECORD.stats.map((stat) => (
+                <div
+                  key={stat}
+                  className="min-w-0 rounded-[18px] border border-slate-200 bg-[#F8F7FC] p-4 text-sm font-semibold text-[#0B1F3A] sm:text-base"
+                >
+                  {stat}
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 rounded-[18px] border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+              <h3 className="text-sm font-extrabold text-[#5B2D90] sm:text-base">
+                {SECTION_19_TRACK_RECORD.recognizedHeading}
+              </h3>
+              <ul className="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-2">
+                {SECTION_19_TRACK_RECORD.recognizedBullets.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm text-slate-700 sm:text-base"
+                  >
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#5B2D90]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 border-t border-slate-100 pt-3 text-sm font-semibold text-slate-600">
+                {SECTION_19_TRACK_RECORD.workingAt}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 20. LEARNER STORIES (DARK NAVY)                              */}
+        {/* ============================================================ */}
+        <section className="bg-[#0B1F3A] py-10 text-white lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_20_STORIES.headline}
+            </h2>
+            <p className="mt-2 text-sm text-slate-300">
+              {SECTION_20_STORIES.helperNote}
+            </p>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {SECTION_20_STORIES.stories.map((story, idx) => (
+                <div
+                  key={`${story.label}-${idx}`}
+                  className="flex min-w-0 flex-col justify-between rounded-[18px] border border-white/10 bg-[#12294A] p-5"
+                >
+                  <div>
+                    <div className="flex items-center gap-3">
+                      <div
+                        aria-hidden="true"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#5B2D90] text-xs font-extrabold text-white"
+                      >
+                        {idx + 1}
+                      </div>
+                      <span className="rounded-full bg-[#5B2D90]/30 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#D8B4FE]">
+                        {story.label}
+                      </span>
+                    </div>
+
+                    <p className="mt-3 text-sm italic leading-relaxed text-slate-200">
+                      {story.quote}
+                    </p>
+                  </div>
+
+                  <div>
+                    <div className="mt-3 space-y-1 rounded-xl bg-[#0B1F3A] p-3 text-xs text-slate-300">
+                      <div>
+                        <strong className="text-white">BEFORE:</strong>{" "}
+                        {story.before}
+                      </div>
+                      <div>
+                        <strong className="text-[#C084FC]">AFTER:</strong>{" "}
+                        {story.after}
+                      </div>
+                      <div>
+                        <strong className="text-white">TIMELINE:</strong>{" "}
+                        {story.timeline}
+                      </div>
+                    </div>
+
+                    <p className="mt-3 text-xs font-bold text-slate-300">
+                      {story.name}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-4 text-center text-xs text-slate-400 sm:text-sm">
+              {SECTION_20_STORIES.footerNote}
+            </p>
+
+            <div className="mx-auto mt-5 max-w-[420px]">
+              <PrimaryCtaButton
+                label={SECTION_20_STORIES.button}
+                onClick={openModal}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 21. THIS MASTERCLASS IS FOR YOU IF (LIGHT)                   */}
+        {/* ============================================================ */}
+        <section className="bg-[#F8F7FC] py-10 text-[#0B1F3A] lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_21_FOR_YOU.title}
+            </h2>
+
+            <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+              <ul className="space-y-3 rounded-[18px] border border-slate-200 bg-white p-5 shadow-xs">
+                {SECTION_21_FOR_YOU.forYou.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 sm:text-base"
+                  >
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#5B2D90]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="rounded-[18px] border border-rose-200 bg-rose-50/70 p-5">
+                <h3 className="text-sm font-extrabold text-rose-700 sm:text-base">
+                  {SECTION_21_FOR_YOU.notForYouHeading}
+                </h3>
+                <ul className="mt-3 space-y-2.5">
+                  {SECTION_21_FOR_YOU.notForYou.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm text-slate-700 sm:text-base"
+                    >
+                      <X className="mt-1 h-4 w-4 shrink-0 text-rose-500" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-6 max-w-[420px]">
+              <PrimaryCtaButton
+                label={SECTION_21_FOR_YOU.button}
+                onClick={openModal}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 22. YOUR QUESTIONS, ANSWERED (FAQ) (LIGHT WHITE)             */}
+        {/* ============================================================ */}
+        <section className="bg-white py-10 text-[#0B1F3A] lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_22_FAQ.title}
+            </h2>
+
+            <div className="mt-5 max-w-[780px] space-y-2.5">
+              {SECTION_22_FAQ.items.map((item, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <div
+                    key={item.q}
+                    className="overflow-hidden rounded-[18px] border border-slate-200 bg-[#F8F7FC]"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                      className="flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-bold text-[#0B1F3A] sm:text-base"
+                    >
+                      <span>{item.q}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-[#5B2D90] transition-transform ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="border-t border-slate-200/80 bg-white px-4 py-3.5 text-sm leading-relaxed text-slate-700 sm:text-base">
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-6 max-w-[420px]">
+              <PrimaryCtaButton
+                label={SECTION_22_FAQ.button}
+                onClick={openModal}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 23. YOU HAVE TWO CHOICES (DARK NAVY)                         */}
+        {/* ============================================================ */}
+        <section className="bg-[#0B1F3A] py-10 text-white lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_23_TWO_CHOICES.title}
+            </h2>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="min-w-0 rounded-[18px] border border-white/10 bg-[#12294A] p-5 sm:p-6">
+                <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-300">
+                  {SECTION_23_TWO_CHOICES.choice1.heading}
+                </h3>
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-300 sm:text-base">
+                  {SECTION_23_TWO_CHOICES.choice1.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 border-t border-white/10 pt-3 text-sm italic leading-relaxed text-slate-300">
+                  <strong className="not-italic text-white">
+                    {SECTION_23_TWO_CHOICES.choice1.outcomeLead}
+                  </strong>{" "}
+                  {SECTION_23_TWO_CHOICES.choice1.outcomeBody}
+                </p>
+              </div>
+
+              <div className="min-w-0 rounded-[18px] border-2 border-[#7A42BE] bg-[#5B2D90]/25 p-5 sm:p-6">
+                <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#D8B4FE]">
+                  {SECTION_23_TWO_CHOICES.choice2.heading}
+                </h3>
+                <ul className="mt-3 space-y-2">
+                  {SECTION_23_TWO_CHOICES.choice2.bullets.map((b) => (
+                    <li
+                      key={b}
+                      className="flex items-start gap-2.5 text-sm text-white sm:text-base"
+                    >
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-[#C084FC]" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 border-t border-white/15 pt-3 text-sm italic leading-relaxed text-slate-200">
+                  <strong className="not-italic text-white">
+                    {SECTION_23_TWO_CHOICES.choice2.outcomeLead}
+                  </strong>{" "}
+                  {SECTION_23_TWO_CHOICES.choice2.outcomeBody}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 24. FINAL CTA (DARK PURPLE-NAVY)                             */}
+        {/* ============================================================ */}
+        <section className="bg-gradient-to-b from-[#0B1F3A] to-[#1A143B] py-10 text-center text-white lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="mx-auto max-w-[70ch] text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_24_FINAL_CTA.headline}
+            </h2>
+            <div className="mx-auto mt-6 max-w-[420px]">
+              <PrimaryCtaButton
+                label={SECTION_24_FINAL_CTA.button}
+                onClick={openModal}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 25. FREE BONUSES (LIGHT)                                     */}
+        {/* ============================================================ */}
+        <section className="bg-[#F8F7FC] py-10 text-[#0B1F3A] lg:py-14">
+          <div className={CONTAINER}>
+            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_25_BONUSES.headline}
+            </h2>
+
+            <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
+              {SECTION_25_BONUSES.items.map((item) => (
+                <div
+                  key={item}
+                  className="flex min-w-0 items-center gap-3 rounded-[18px] border border-slate-200 bg-white p-4 shadow-xs"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#5B2D90]/10 text-[#5B2D90]">
+                    <Gift className="h-5 w-5" />
+                  </span>
+                  <span className="text-sm font-bold text-[#0B1F3A] sm:text-base">
+                    {item}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-4 text-sm italic text-slate-600">
+              {SECTION_25_BONUSES.note}
+            </p>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 26. TRUST AND TRANSPARENCY (LIGHT WHITE)                     */}
+        {/* ============================================================ */}
+        <section className="bg-white py-10 text-[#0B1F3A] lg:py-14">
+          <div className={CONTAINER}>
+            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#5B2D90]">
+              <ShieldCheck className="h-4 w-4" />
+              <span>Trust and transparency</span>
+            </div>
+            <h2 className="mt-2 text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+              {SECTION_26_TRUST.headline}
+            </h2>
+
+            <ul className="mt-5 grid grid-cols-1 gap-3 rounded-[18px] border border-slate-200 bg-[#F8F7FC] p-5 md:grid-cols-2">
+              {SECTION_26_TRUST.items.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 sm:text-base"
+                >
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#5B2D90]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 27. SECURE YOUR SEAT NOW (DARK NAVY)                         */}
+        {/* ============================================================ */}
+        <section className="bg-[#0B1F3A] py-10 text-white lg:py-14">
+          <div className={CONTAINER}>
+            <span className="inline-block rounded-full bg-[#5B2D90] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white">
+              {SECTION_27_SECURE_SEAT.tag}
+            </span>
+            <h2 className="mt-3 text-[clamp(1.25rem,2.6vw,1.875rem)] font-extrabold leading-tight">
+              {SECTION_27_SECURE_SEAT.heading}
+            </h2>
+
+            <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
+              {SECTION_27_SECURE_SEAT.steps.map((step) => (
+                <div
+                  key={step.title}
+                  className="flex min-w-0 items-start gap-3 rounded-[18px] border border-white/10 bg-[#12294A] p-4 lg:flex-col"
+                >
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#5B2D90] text-xs font-extrabold text-white">
+                    {step.num}
+                  </span>
+                  <p className="text-sm leading-relaxed text-slate-200">
+                    <strong className="text-white">{step.title}</strong>{" "}
+                    {step.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 max-w-[420px]">
+              <PrimaryCtaButton
+                label={SECTION_27_SECURE_SEAT.button}
+                onClick={openModal}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================ */}
+        {/* 28. REGISTRATION FORM SECTION (LIGHT)                        */}
+        {/* ============================================================ */}
+        <section
+          id="registration-form"
+          className="bg-[#F8F7FC] py-10 text-[#0B1F3A] lg:py-14"
+        >
+          <div className={CONTAINER}>
+            <div className="mx-auto max-w-[540px]">
+              <span className="inline-block rounded-full bg-[#5B2D90]/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5B2D90]">
+                {SECTION_28_FORM.tag}
+              </span>
+              <h2 className="mt-2 text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
+                {SECTION_28_FORM.title}
+              </h2>
+
+              <div className="mt-5 rounded-[18px] border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+                <RegistrationForm idPrefix="page-reg" />
+              </div>
+            </div>
+
+            <footer className="mt-10 border-t border-slate-200 pt-5 text-center text-xs text-slate-500 sm:text-sm">
+              {SECTION_27_SECURE_SEAT.footer}
+            </footer>
+          </div>
+        </section>
       </main>
+
+      {/* ============================================================ */}
+      {/* 29. STICKY BOTTOM BAR (FULL-WIDTH MOBILE, FLOATING DESKTOP)  */}
+      {/* ============================================================ */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-[#0B1F3A]/95 backdrop-blur-md md:inset-x-auto md:bottom-4 md:left-1/2 md:w-[500px] md:-translate-x-1/2 md:rounded-full md:border md:border-white/20 md:shadow-2xl">
+        <div className="mx-auto flex w-full items-center justify-between gap-3 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 md:px-6 md:py-2.5">
+          <div className="flex items-baseline gap-2">
+            <span className="text-2xl font-extrabold text-white">
+              {SECTION_29_STICKY_BAR.price}
+            </span>
+            <span className="text-sm font-semibold text-slate-400 line-through">
+              {SECTION_29_STICKY_BAR.originalPrice}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={openModal}
+            className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#7A42BE] to-[#5B2D90] px-6 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_6px_20px_rgba(91,45,144,0.45)] transition hover:brightness-110 active:scale-[0.99] sm:text-sm"
+          >
+            <span>{SECTION_29_STICKY_BAR.button}</span>
+            <ArrowRight className="h-4 w-4 shrink-0" />
+          </button>
+        </div>
+      </div>
+
+      {/* Registration Modal Popup */}
+      <RegistrationModal isOpen={isModalOpen} onClose={closeModal} />
     </div>
   );
 }
