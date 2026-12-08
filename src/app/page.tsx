@@ -3,21 +3,72 @@
 import React, { useEffect, useState } from "react";
 import {
   ArrowRight,
-  Calendar,
   Clock,
   Video,
   Check,
   X,
-  ChevronDown,
+  Plus,
+  Minus,
   Play,
   Gift,
   Sparkles,
   ShieldCheck,
+  BrainCircuit,
+  BarChart3,
+  Bot,
+  Cloud,
+  Code2,
+  Database,
+  Cpu,
+  Layers,
+  Terminal,
+  GitBranch,
+  ServerCog,
+  FileSpreadsheet,
+  GraduationCap,
+  Briefcase,
+  TrendingDown,
+  AlertCircle,
+  AlertTriangle,
+  Award,
+  PlayCircle,
+  Calculator,
+  Hourglass,
+  MessageCircle,
+  ClipboardList,
+  Headphones,
+  CheckSquare,
+  Workflow,
+  Target,
+  Compass,
+  Map as MapIcon,
+  Rocket,
+  Wrench,
+  LineChart,
+  FileSearch,
+  UserMinus,
+  BarChart2,
+  MessageSquareCode,
+  CheckCircle2,
+  BadgeCheck,
+  Tv,
+  Users,
+  BookOpen,
+  Trophy,
+  Star,
+  TrendingUp,
+  XCircle,
+  FileText,
+  ListChecks,
+  FileBadge,
+  RotateCcw,
+  UserCheck,
+  LifeBuoy,
+  Mail,
+  BellRing,
 } from "lucide-react";
 import {
   WEBINAR_TARGET_DATE,
-  SECTION_1_HERO,
-  SECTION_2_DETAILS,
   SECTION_3_SPEAKER,
   SECTION_4_ROADMAPS,
   SECTION_5_TECH_STACK,
@@ -48,6 +99,12 @@ import {
 } from "@/data/webinarContent";
 import RegistrationForm from "@/components/RegistrationForm";
 import RegistrationModal from "@/components/RegistrationModal";
+import HeroSection from "@/components/HeroSection";
+import {
+  WaveDivider,
+  SkillLevelCell,
+  SpeakerVisualSlot,
+} from "@/components/VisualHelpers";
 
 interface TimeLeft {
   days: string;
@@ -96,6 +153,33 @@ function PrimaryCtaButton({
 
 const CONTAINER = "mx-auto w-full max-w-[1160px] px-4 sm:px-6 lg:px-10";
 
+const ROADMAP_ICONS = [BrainCircuit, BarChart3, Bot, Cloud];
+const TECH_GROUP_ICONS = [Code2, Cpu, Sparkles, ServerCog, FileSpreadsheet];
+const TRUTH_ICONS = [GraduationCap, Briefcase, TrendingDown, AlertCircle];
+const STUCK_ICONS = [
+  AlertCircle,
+  Award,
+  Clock,
+  PlayCircle,
+  Calculator,
+  Hourglass,
+];
+const DISCOVER_ICONS = [Target, Compass, MapIcon, Rocket];
+const BACKGROUND_ICONS = [GraduationCap, Wrench, Code2, LineChart];
+const PROJECT_ICONS = [FileSearch, UserMinus, Bot, BarChart2, ServerCog];
+const TIMELINE_ICONS = [Tv, Users, BookOpen, Briefcase, Trophy];
+const STAT_ICONS = [Tv, Briefcase, Users, Star, TrendingUp];
+const BONUS_ICONS = [FileText, ListChecks, FileBadge, MessageCircle];
+const TRUST_ICONS = [
+  MessageCircle,
+  RotateCcw,
+  Video,
+  CheckCircle2,
+  UserCheck,
+  LifeBuoy,
+];
+const SEAT_STEP_ICONS = [Mail, Video, BellRing, MessageCircle];
+
 export default function WebinarLandingPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -115,188 +199,7 @@ export default function WebinarLandingPage() {
   return (
     <div className="min-h-dvh bg-[#0B1F3A] pb-28 md:pb-32">
       <main className="w-full overflow-x-clip">
-        {/* ============================================================ */}
-        {/* 1 & 2. TOP RIBBON, HERO + WEBINAR DETAILS (DARK NAVY)        */}
-        {/* ============================================================ */}
-        <div className="bg-[#0B1F3A] text-white">
-          {/* Scrolling top ribbon with safe-area top padding */}
-          <div className="overflow-hidden border-b border-white/10 bg-[#5B2D90] pt-[env(safe-area-inset-top)]">
-            <div className="py-2">
-              <div className="animate-marquee text-xs font-semibold tracking-wide text-white sm:text-sm">
-                <span className="px-4">{SECTION_1_HERO.ribbon}</span>
-                <span className="px-4" aria-hidden="true">
-                  {SECTION_1_HERO.ribbon}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className={`${CONTAINER} grid grid-cols-1 items-center gap-8 pb-8 pt-7 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:py-12`}
-          >
-            {/* 1. HERO */}
-            <section className="min-w-0 text-center lg:text-left">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7A42BE]/50 bg-[#5B2D90]/25 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#D8B4FE]">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-[#A855F7]" />
-                {SECTION_1_HERO.tag}
-              </span>
-
-              <h1 className="mt-4 text-[clamp(1.75rem,4.5vw,3.35rem)] font-extrabold leading-[1.15] tracking-tight text-white">
-                AI &amp; Machine Learning{" "}
-                <span className="text-[#C084FC]">Career Masterclass</span>
-              </h1>
-
-              <p className="mx-auto mt-3 max-w-[70ch] text-sm font-medium leading-relaxed text-slate-300 sm:text-base lg:mx-0 lg:text-lg">
-                {SECTION_1_HERO.subheadline}
-              </p>
-
-              <div className="mt-6 lg:max-w-[360px]">
-                <PrimaryCtaButton
-                  label={SECTION_1_HERO.button}
-                  onClick={openModal}
-                />
-              </div>
-
-              <div className="mt-3 flex justify-center lg:justify-start">
-                <span className="inline-block rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-amber-300">
-                  {SECTION_1_HERO.badge}
-                </span>
-              </div>
-            </section>
-
-            {/* 2. WEBINAR DETAILS CARD */}
-            <section className="min-w-0">
-              <div className="rounded-[18px] border border-white/15 bg-[#12294A] p-4 text-white shadow-lg sm:p-6">
-                <div className="flex items-baseline justify-between border-b border-white/10 pb-4">
-                  <span className="text-xs font-bold uppercase tracking-[0.12em] text-slate-300">
-                    Price:
-                  </span>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-extrabold text-[#C084FC]">
-                      {SECTION_2_DETAILS.price}
-                    </span>
-                    <span className="text-base font-semibold text-slate-400 line-through">
-                      {SECTION_2_DETAILS.originalPrice}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-4 grid grid-cols-2 gap-2.5 text-sm sm:gap-3">
-                  <div className="flex min-w-0 items-start gap-2 rounded-xl bg-[#0B1F3A]/70 p-3">
-                    <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#C084FC]" />
-                    <div className="min-w-0">
-                      <div className="text-xs text-slate-400">
-                        {SECTION_2_DETAILS.dateLabel}
-                      </div>
-                      <div className="font-bold text-white break-words">
-                        {SECTION_2_DETAILS.dateValue}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex min-w-0 items-start gap-2 rounded-xl bg-[#0B1F3A]/70 p-3">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#C084FC]" />
-                    <div className="min-w-0">
-                      <div className="text-xs text-slate-400">
-                        {SECTION_2_DETAILS.timeLabel}
-                      </div>
-                      <div className="font-bold text-white break-words">
-                        {SECTION_2_DETAILS.timeValue}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex min-w-0 items-start gap-2 rounded-xl bg-[#0B1F3A]/70 p-3">
-                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#C084FC]" />
-                    <div className="min-w-0">
-                      <div className="text-xs text-slate-400">
-                        {SECTION_2_DETAILS.durationLabel}
-                      </div>
-                      <div className="font-bold text-white break-words">
-                        {SECTION_2_DETAILS.durationValue}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex min-w-0 items-start gap-2 rounded-xl bg-[#0B1F3A]/70 p-3">
-                    <Video className="mt-0.5 h-4 w-4 shrink-0 text-[#C084FC]" />
-                    <div className="min-w-0">
-                      <div className="text-xs text-slate-400">
-                        {SECTION_2_DETAILS.platformLabel}
-                      </div>
-                      <div className="font-bold text-white break-words">
-                        {SECTION_2_DETAILS.platformValue}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-5 border-t border-white/10 pt-4 text-center">
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#D8B4FE]">
-                    {SECTION_2_DETAILS.countdownLabel}
-                  </p>
-                  <div className="mt-3 grid grid-cols-4 gap-1.5 sm:gap-2.5">
-                    {[
-                      { val: timeLeft.days, label: "Days" },
-                      { val: timeLeft.hours, label: "Hours" },
-                      { val: timeLeft.minutes, label: "Minutes" },
-                      { val: timeLeft.seconds, label: "Seconds" },
-                    ].map((unit) => (
-                      <div
-                        key={unit.label}
-                        className="min-w-0 rounded-xl border border-white/10 bg-[#0B1F3A] px-1 py-2 sm:px-2 sm:py-2.5"
-                      >
-                        <div className="text-lg font-extrabold tabular-nums text-white sm:text-2xl">
-                          {unit.val}
-                        </div>
-                        <div className="mt-0.5 truncate text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                          {unit.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
-        </div>
-
-        {/* ============================================================ */}
-        {/* 3. SPEAKER CARD (DARK NAVY)                                  */}
-        {/* ============================================================ */}
-        <section className="bg-[#0B1F3A] pb-10 text-white">
-          <div className={CONTAINER}>
-            <div className="rounded-[18px] border border-white/15 bg-[#12294A] p-5 text-white lg:flex lg:items-center lg:justify-between lg:gap-6">
-              <div className="flex items-center gap-4">
-                <div
-                  aria-hidden="true"
-                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7A42BE] to-[#5B2D90] text-xl font-extrabold text-white shadow-md"
-                >
-                  TL
-                </div>
-                <div className="min-w-0">
-                  <h2 className="text-lg font-extrabold text-white sm:text-xl">
-                    {SECTION_3_SPEAKER.name}
-                  </h2>
-                  <p className="mt-1 max-w-[70ch] text-sm leading-relaxed text-slate-300">
-                    {SECTION_3_SPEAKER.subtitle}
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-2 lg:mt-0 lg:justify-end">
-                {SECTION_3_SPEAKER.chips.map((chip) => (
-                  <span
-                    key={chip}
-                    className="rounded-full border border-[#7A42BE]/40 bg-[#0B1F3A] px-3 py-1 text-xs font-semibold text-[#E9D5FF]"
-                  >
-                    {chip}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        <HeroSection onOpenModal={openModal} timeLeft={timeLeft} />
 
         {/* ============================================================ */}
         {/* 4. FOUR HIGH-PAYING AI CAREER ROADMAPS (LIGHT)               */}
@@ -314,26 +217,43 @@ export default function WebinarLandingPage() {
             </p>
 
             <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-              {SECTION_4_ROADMAPS.cards.map((card) => (
-                <div
-                  key={card.title}
-                  className="min-w-0 rounded-[18px] border border-slate-200/80 bg-white p-5 shadow-xs"
-                >
-                  <div className="flex items-start gap-3 lg:flex-col">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#5B2D90] text-xs font-extrabold text-white">
-                      {card.num}
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="text-sm font-extrabold text-[#0B1F3A] sm:text-base">
+              {SECTION_4_ROADMAPS.cards.map((card, idx) => {
+                const Icon = ROADMAP_ICONS[idx % ROADMAP_ICONS.length];
+                return (
+                  <div
+                    key={card.title}
+                    className="flex min-w-0 flex-col justify-between rounded-[18px] border border-slate-200/80 bg-white p-5 shadow-xs transition-transform duration-200 md:hover:-translate-y-0.5"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#5B2D90] text-xs font-extrabold text-white">
+                          {card.num}
+                        </span>
+                        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5B2D90]/10 text-[#5B2D90]">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                      </div>
+                      <h3 className="mt-3 text-sm font-extrabold text-[#0B1F3A] sm:text-base">
                         {card.title}
                       </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                         {card.desc}
                       </p>
                     </div>
+                    {/* Mini roadmap path line graphic */}
+                    <div
+                      aria-hidden="true"
+                      className="mt-4 flex items-center gap-1.5 pt-2"
+                    >
+                      <span className="h-2 w-2 rounded-full bg-[#5B2D90]" />
+                      <span className="h-0.5 flex-1 bg-gradient-to-r from-[#5B2D90] to-[#C084FC]" />
+                      <span className="h-2 w-2 rounded-full bg-[#7A42BE]" />
+                      <span className="h-0.5 flex-1 bg-[#C084FC]/50" />
+                      <span className="h-2.5 w-2.5 rounded-full border-2 border-[#5B2D90] bg-white" />
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="mt-6 rounded-[18px] border border-[#5B2D90]/25 bg-gradient-to-br from-[#0B1F3A] to-[#1A143B] p-5 text-white shadow-md sm:p-6">
@@ -363,29 +283,40 @@ export default function WebinarLandingPage() {
             </h2>
 
             <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {SECTION_5_TECH_STACK.groups.map((group) => (
-                <div
-                  key={group.label}
-                  className="min-w-0 rounded-[18px] border border-slate-200 bg-[#F8F7FC] p-5"
-                >
-                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#5B2D90]">
-                    {group.label}
-                  </h3>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-[#0B1F3A] sm:text-sm"
-                      >
-                        {item}
+              {SECTION_5_TECH_STACK.groups.map((group, idx) => {
+                const GroupIcon = TECH_GROUP_ICONS[idx % TECH_GROUP_ICONS.length];
+                return (
+                  <div
+                    key={group.label}
+                    className="min-w-0 rounded-[18px] border border-slate-200 bg-[#F8F7FC] p-5 transition-transform duration-200 md:hover:-translate-y-0.5"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#5B2D90]/10 text-[#5B2D90]">
+                        <GroupIcon className="h-4 w-4" />
                       </span>
-                    ))}
+                      <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#5B2D90]">
+                        {group.label}
+                      </h3>
+                    </div>
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      {group.items.map((item) => (
+                        <div
+                          key={item}
+                          className="flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#0B1F3A] shadow-2xs sm:text-sm"
+                        >
+                          <Terminal className="h-3.5 w-3.5 shrink-0 text-[#5B2D90]" />
+                          <span className="truncate">{item}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
+
+        <WaveDivider fromColor="#FFFFFF" toColor="#0B1F3A" />
 
         {/* ============================================================ */}
         {/* 6. THE UNCOMFORTABLE TRUTH (DARK NAVY)                       */}
@@ -397,17 +328,23 @@ export default function WebinarLandingPage() {
             </h2>
 
             <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
-              {SECTION_6_UNCOMFORTABLE_TRUTH.cards.map((card) => (
-                <div
-                  key={card.lead}
-                  className="min-w-0 rounded-[18px] border border-white/10 bg-[#12294A] p-5"
-                >
-                  <p className="max-w-[70ch] text-sm leading-relaxed text-slate-200 sm:text-base">
-                    <strong className="text-[#C084FC]">{card.lead}</strong>{" "}
-                    {card.body}
-                  </p>
-                </div>
-              ))}
+              {SECTION_6_UNCOMFORTABLE_TRUTH.cards.map((card, idx) => {
+                const Icon = TRUTH_ICONS[idx % TRUTH_ICONS.length];
+                return (
+                  <div
+                    key={card.lead}
+                    className="flex min-w-0 items-start gap-3.5 rounded-[18px] border border-white/10 bg-[#12294A] p-5 transition-transform duration-200 md:hover:-translate-y-0.5"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5B2D90]/30 text-[#C084FC]">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <p className="max-w-[70ch] text-sm leading-relaxed text-slate-200 sm:text-base">
+                      <strong className="text-[#C084FC]">{card.lead}</strong>{" "}
+                      {card.body}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
 
             <p className="mt-6 max-w-[70ch] text-sm font-semibold leading-relaxed text-slate-200 sm:text-base">
@@ -427,6 +364,8 @@ export default function WebinarLandingPage() {
           </div>
         </section>
 
+        <WaveDivider fromColor="#0B1F3A" toColor="#F8F7FC" />
+
         {/* ============================================================ */}
         {/* 7. WHY ARE YOU STUCK? (LIGHT)                                */}
         {/* ============================================================ */}
@@ -440,28 +379,41 @@ export default function WebinarLandingPage() {
             </p>
 
             <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {SECTION_7_WHY_STUCK.cards.map((card) => (
-                <div
-                  key={card.title}
-                  className="flex min-w-0 flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-5 shadow-xs"
-                >
-                  <div>
-                    <h3 className="text-sm font-extrabold text-[#5B2D90] sm:text-base">
-                      {card.num} {card.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                      {card.body}
-                    </p>
+              {SECTION_7_WHY_STUCK.cards.map((card, idx) => {
+                const Icon = STUCK_ICONS[idx % STUCK_ICONS.length];
+                return (
+                  <div
+                    key={card.title}
+                    className="flex min-w-0 flex-col justify-between rounded-[18px] border border-slate-200 bg-white p-5 shadow-xs transition-transform duration-200 md:hover:-translate-y-0.5"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-sm font-extrabold text-[#5B2D90] sm:text-base">
+                          {card.num} {card.title}
+                        </h3>
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#5B2D90]/10 text-[#5B2D90]">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-700">
+                        {card.body}
+                      </p>
+                    </div>
+                    <div className="mt-3 flex items-start gap-2 rounded-xl border border-rose-200/70 bg-rose-50/70 px-3 py-2.5 text-sm leading-relaxed text-[#0B1F3A]">
+                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+                      <p>
+                        <strong className="text-rose-700">Result:</strong>{" "}
+                        {card.result}
+                      </p>
+                    </div>
                   </div>
-                  <p className="mt-3 rounded-xl bg-[#F8F7FC] px-3 py-2.5 text-sm leading-relaxed text-[#0B1F3A]">
-                    <strong className="text-[#5B2D90]">Result:</strong>{" "}
-                    {card.result}
-                  </p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
+
+        <WaveDivider fromColor="#F8F7FC" toColor="#0B1F3A" />
 
         {/* ============================================================ */}
         {/* 8. THE QUESTIONS THAT KEEP YOU UP AT NIGHT (DARK NAVY)       */}
@@ -476,21 +428,26 @@ export default function WebinarLandingPage() {
               {SECTION_8_NIGHT_QUESTIONS.items.map((item) => (
                 <div
                   key={item.who}
-                  className="min-w-0 rounded-[18px] border border-white/10 bg-[#12294A] p-5"
+                  className="relative min-w-0 rounded-[18px] rounded-tl-xs border border-white/15 bg-[#12294A] p-5 shadow-md"
                 >
+                  <div className="mb-2 flex items-center gap-2">
+                    <MessageCircle className="h-4 w-4 text-[#C084FC]" />
+                    <strong className="text-xs font-extrabold uppercase tracking-wider text-[#C084FC]">
+                      {item.who}
+                    </strong>
+                  </div>
                   <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
-                    <strong className="text-[#C084FC]">{item.who}</strong>{" "}
                     {item.question}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 rounded-[18px] border border-[#7A42BE]/40 bg-[#5B2D90]/20 p-6 text-center">
+            <div className="mt-6 rounded-[18px] border border-[#7A42BE]/50 bg-[#5B2D90]/25 p-6 text-center shadow-[0_0_32px_rgba(91,45,144,0.3)]">
               <p className="text-xs font-bold uppercase tracking-widest text-slate-300">
                 {SECTION_8_NIGHT_QUESTIONS.answerPrefix}
               </p>
-              <p className="mt-1 text-4xl font-extrabold text-[#C084FC] sm:text-5xl">
+              <p className="mt-1 animate-pulse text-4xl font-extrabold text-[#C084FC] sm:text-5xl">
                 {SECTION_8_NIGHT_QUESTIONS.answerBig}
               </p>
               <p className="mx-auto mt-2 max-w-[70ch] text-sm font-semibold text-white sm:text-base">
@@ -499,6 +456,8 @@ export default function WebinarLandingPage() {
             </div>
           </div>
         </section>
+
+        <WaveDivider fromColor="#0B1F3A" toColor="#FFFFFF" />
 
         {/* ============================================================ */}
         {/* 9. AI IS NOT TAKING JOBS, IT'S CHANGING THEM (LIGHT)         */}
@@ -509,21 +468,50 @@ export default function WebinarLandingPage() {
               {SECTION_9_AI_CHANGING_JOBS.headline}
             </h2>
 
-            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="min-w-0 rounded-[18px] border border-rose-200 bg-rose-50/70 p-5">
-                <h3 className="text-xs font-extrabold uppercase tracking-wider text-rose-700">
-                  {SECTION_9_AI_CHANGING_JOBS.automatedTitle}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+            <div className="mt-5 grid grid-cols-1 items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
+              <div className="min-w-0 rounded-[18px] border border-rose-200 bg-rose-50/70 p-5 opacity-90">
+                <div className="flex items-center gap-2">
+                  <ClipboardList className="h-4 w-4 text-rose-600" />
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-rose-700">
+                    {SECTION_9_AI_CHANGING_JOBS.automatedTitle}
+                  </h3>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="mt-3 flex items-center gap-2 text-rose-400"
+                >
+                  <FileSpreadsheet className="h-4 w-4" />
+                  <Headphones className="h-4 w-4" />
+                  <CheckSquare className="h-4 w-4" />
+                </div>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
                   {SECTION_9_AI_CHANGING_JOBS.automatedText}
                 </p>
               </div>
 
-              <div className="min-w-0 rounded-[18px] border border-[#5B2D90]/25 bg-[#F8F7FC] p-5">
-                <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#5B2D90]">
-                  {SECTION_9_AI_CHANGING_JOBS.growingTitle}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+              <div
+                aria-hidden="true"
+                className="flex items-center justify-center py-1 text-[#5B2D90]"
+              >
+                <ArrowRight className="h-6 w-6 rotate-90 md:rotate-0" />
+              </div>
+
+              <div className="min-w-0 rounded-[18px] border-2 border-[#5B2D90]/35 bg-[#F8F7FC] p-5 shadow-sm">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-[#5B2D90]" />
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#5B2D90]">
+                    {SECTION_9_AI_CHANGING_JOBS.growingTitle}
+                  </h3>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="mt-3 flex items-center gap-2 text-[#5B2D90]"
+                >
+                  <Cpu className="h-4 w-4" />
+                  <Database className="h-4 w-4" />
+                  <Workflow className="h-4 w-4" />
+                </div>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
                   {SECTION_9_AI_CHANGING_JOBS.growingText}
                 </p>
               </div>
@@ -535,6 +523,8 @@ export default function WebinarLandingPage() {
             </p>
           </div>
         </section>
+
+        <WaveDivider fromColor="#FFFFFF" toColor="#0B1F3A" />
 
         {/* ============================================================ */}
         {/* 10. MESSAGE FROM THE SPEAKER (DARK NAVY)                     */}
@@ -553,12 +543,12 @@ export default function WebinarLandingPage() {
                 <button
                   type="button"
                   onClick={() => setVideoNoticeOpen((prev) => !prev)}
-                  className="flex min-h-[200px] w-full cursor-pointer flex-col items-center justify-center rounded-[18px] border border-white/15 bg-[#12294A] px-5 py-12 text-center transition hover:border-[#7A42BE]"
+                  className="relative flex aspect-video min-h-[200px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[18px] border border-white/15 bg-gradient-to-br from-[#12294A] via-[#1A143B] to-[#0B1F3A] px-5 py-10 text-center transition hover:border-[#7A42BE]"
                 >
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-[#7A42BE] to-[#5B2D90] text-white shadow-lg">
-                    <Play className="ml-0.5 h-6 w-6 fill-current" />
+                  <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-r from-[#7A42BE] to-[#5B2D90] text-white shadow-[0_0_28px_rgba(122,66,190,0.65)]">
+                    <Play className="ml-0.5 h-7 w-7 fill-current" />
                   </span>
-                  <span className="mt-3 text-sm font-semibold text-slate-300">
+                  <span className="relative z-10 mt-3 text-sm font-semibold text-slate-300">
                     {SECTION_10_SPEAKER_VIDEO.videoPlaceholder}
                   </span>
                 </button>
@@ -600,6 +590,8 @@ export default function WebinarLandingPage() {
           </div>
         </section>
 
+        <WaveDivider fromColor="#0B1F3A" toColor="#F8F7FC" />
+
         {/* ============================================================ */}
         {/* 11. WHAT YOU'LL DISCOVER (LIGHT)                             */}
         {/* ============================================================ */}
@@ -609,20 +601,26 @@ export default function WebinarLandingPage() {
               {SECTION_11_DISCOVER.title}
             </h2>
 
-            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
-              {SECTION_11_DISCOVER.parts.map((part) => (
-                <div
-                  key={part.title}
-                  className="min-w-0 rounded-[18px] border border-slate-200 bg-white p-5 shadow-xs"
-                >
-                  <h3 className="text-sm font-extrabold text-[#5B2D90] sm:text-base">
-                    {part.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
-                    {part.body}
-                  </p>
-                </div>
-              ))}
+            <div className="mt-6 max-w-[780px] space-y-4 border-l-2 border-[#5B2D90]/35 pl-5">
+              {SECTION_11_DISCOVER.parts.map((part, idx) => {
+                const Icon = DISCOVER_ICONS[idx % DISCOVER_ICONS.length];
+                return (
+                  <div
+                    key={part.title}
+                    className="relative min-w-0 rounded-[18px] border border-slate-200 bg-white p-5 shadow-xs transition-transform duration-200 md:hover:-translate-y-0.5"
+                  >
+                    <span className="absolute -left-[31px] top-5 flex h-6 w-6 items-center justify-center rounded-full bg-[#5B2D90] text-white shadow-xs">
+                      <Icon className="h-3.5 w-3.5" />
+                    </span>
+                    <h3 className="text-sm font-extrabold text-[#5B2D90] sm:text-base">
+                      {part.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+                      {part.body}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -639,8 +637,8 @@ export default function WebinarLandingPage() {
               {SECTION_12_MATHS_CODING.subline}
             </p>
 
-            <div className="mt-5 w-full overflow-x-auto rounded-[18px] border border-slate-200">
-              <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+            <div className="mt-5 w-full overflow-x-auto rounded-[18px] border border-slate-200 shadow-xs">
+              <table className="w-full min-w-[520px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="bg-[#0B1F3A] text-white">
                     {SECTION_12_MATHS_CODING.headers.map((header) => (
@@ -662,9 +660,9 @@ export default function WebinarLandingPage() {
                       {row.slice(1).map((cell, i) => (
                         <td
                           key={`${row[0]}-${i}`}
-                          className="border-t border-slate-200 px-4 py-3.5 text-slate-700"
+                          className="border-t border-slate-200 px-4 py-3.5"
                         >
-                          {cell}
+                          <SkillLevelCell level={cell} />
                         </td>
                       ))}
                     </tr>
@@ -680,6 +678,8 @@ export default function WebinarLandingPage() {
           </div>
         </section>
 
+        <WaveDivider fromColor="#FFFFFF" toColor="#0B1F3A" />
+
         {/* ============================================================ */}
         {/* 13. YOUR STARTING POINT DECIDES YOUR ROADMAP (DARK NAVY)     */}
         {/* ============================================================ */}
@@ -690,19 +690,31 @@ export default function WebinarLandingPage() {
             </h2>
 
             <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
-              {SECTION_13_STARTING_POINT.cards.map((card) => (
-                <div
-                  key={card.title}
-                  className="min-w-0 rounded-[18px] border border-white/10 bg-[#12294A] p-5"
-                >
-                  <h3 className="text-sm font-extrabold text-[#C084FC] sm:text-base">
-                    {card.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-200">
-                    {card.body}
-                  </p>
-                </div>
-              ))}
+              {SECTION_13_STARTING_POINT.cards.map((card, idx) => {
+                const Icon = BACKGROUND_ICONS[idx % BACKGROUND_ICONS.length];
+                return (
+                  <div
+                    key={card.title}
+                    className="min-w-0 rounded-[18px] border border-white/10 bg-[#12294A] p-5 transition-transform duration-200 md:hover:-translate-y-0.5"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5B2D90] text-white">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="h-4 w-4 shrink-0 text-[#C084FC]"
+                      />
+                      <h3 className="text-sm font-extrabold text-[#C084FC] sm:text-base">
+                        {card.title}
+                      </h3>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-200">
+                      {card.body}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
 
             <p className="mt-6 text-center text-sm font-bold text-[#D8B4FE] sm:text-base">
@@ -710,6 +722,8 @@ export default function WebinarLandingPage() {
             </p>
           </div>
         </section>
+
+        <WaveDivider fromColor="#0B1F3A" toColor="#F8F7FC" />
 
         {/* ============================================================ */}
         {/* 14. ENTRY ROLES: THE HONEST CAREER LADDER (LIGHT)            */}
@@ -720,20 +734,32 @@ export default function WebinarLandingPage() {
               {SECTION_14_CAREER_LADDER.headline}
             </h2>
 
-            <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
-              {SECTION_14_CAREER_LADDER.steps.map((step) => (
-                <div
-                  key={step.label}
-                  className="min-w-0 rounded-[18px] border border-slate-200 bg-white p-5 shadow-xs"
-                >
-                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#5B2D90]">
-                    {step.label}
-                  </h3>
-                  <p className="mt-2 text-sm font-semibold leading-relaxed text-[#0B1F3A] sm:text-base">
-                    {step.roles}
-                  </p>
-                </div>
-              ))}
+            {/* Ascending 3-step staircase visual on desktop */}
+            <div className="mt-6 grid grid-cols-1 items-end gap-4 lg:grid-cols-3">
+              {SECTION_14_CAREER_LADDER.steps.map((step, idx) => {
+                const padTop =
+                  idx === 0
+                    ? "lg:min-h-[140px]"
+                    : idx === 1
+                    ? "lg:min-h-[185px]"
+                    : "lg:min-h-[230px]";
+                return (
+                  <div
+                    key={step.label}
+                    className={`flex min-w-0 flex-col justify-between rounded-[18px] border border-[#5B2D90]/25 bg-white p-5 shadow-xs ${padTop}`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#5B2D90]">
+                        {step.label}
+                      </h3>
+                      <Layers className="h-4 w-4 text-[#5B2D90]" />
+                    </div>
+                    <p className="mt-3 text-sm font-semibold leading-relaxed text-[#0B1F3A] sm:text-base">
+                      {step.roles}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
 
             <p className="mt-5 max-w-[70ch] text-sm leading-relaxed text-slate-700 sm:text-base">
@@ -754,18 +780,35 @@ export default function WebinarLandingPage() {
               {SECTION_15_PROJECTS.subheading}
             </p>
 
-            <ol className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
-              {SECTION_15_PROJECTS.projects.map((project, idx) => (
-                <li
-                  key={project}
-                  className="flex min-w-0 items-center gap-3 rounded-[18px] border border-slate-200 bg-[#F8F7FC] px-4 py-3.5 text-sm font-semibold text-[#0B1F3A] sm:text-base"
-                >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#5B2D90] text-xs font-extrabold text-white">
-                    {idx + 1}
-                  </span>
-                  <span className="min-w-0 break-words">{project}</span>
-                </li>
-              ))}
+            {/* Laptop / screenshot-style mockup cards */}
+            <ol className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {SECTION_15_PROJECTS.projects.map((project, idx) => {
+                const Icon = PROJECT_ICONS[idx % PROJECT_ICONS.length];
+                return (
+                  <li
+                    key={project}
+                    className="flex min-w-0 flex-col overflow-hidden rounded-[18px] border border-slate-200 bg-[#F8F7FC] shadow-xs transition-transform duration-200 md:hover:-translate-y-0.5"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="flex items-center justify-between border-b border-slate-200 bg-[#0B1F3A] px-3.5 py-2"
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-full bg-rose-400" />
+                        <span className="h-2 w-2 rounded-full bg-amber-400" />
+                        <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                      </div>
+                      <Icon className="h-3.5 w-3.5 text-[#C084FC]" />
+                    </div>
+                    <div className="flex items-center gap-3 p-4 text-sm font-semibold text-[#0B1F3A] sm:text-base">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#5B2D90] text-xs font-extrabold text-white">
+                        {idx + 1}
+                      </span>
+                      <span className="min-w-0 break-words">{project}</span>
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
 
             <p className="mt-5 max-w-[70ch] text-sm leading-relaxed text-slate-700 sm:text-base">
@@ -774,14 +817,19 @@ export default function WebinarLandingPage() {
           </div>
         </section>
 
+        <WaveDivider fromColor="#FFFFFF" toColor="#0B1F3A" />
+
         {/* ============================================================ */}
         {/* 16. WHAT AI/ML INTERVIEWS REALLY TEST (DARK NAVY)            */}
         {/* ============================================================ */}
         <section className="bg-[#0B1F3A] py-10 text-white lg:py-14">
           <div className={CONTAINER}>
-            <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
-              {SECTION_16_INTERVIEWS.headline}
-            </h2>
+            <div className="flex items-center gap-2.5 text-[#C084FC]">
+              <MessageSquareCode className="h-6 w-6" />
+              <h2 className="text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight text-white">
+                {SECTION_16_INTERVIEWS.headline}
+              </h2>
+            </div>
 
             <ul className="mt-5 grid grid-cols-1 gap-3 rounded-[18px] border border-white/10 bg-[#12294A] p-5 md:grid-cols-2">
               {SECTION_16_INTERVIEWS.bullets.map((bullet) => (
@@ -789,7 +837,7 @@ export default function WebinarLandingPage() {
                   key={bullet}
                   className="flex items-start gap-2.5 text-sm text-slate-200 sm:text-base"
                 >
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#C084FC]" />
+                  <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#C084FC]" />
                   <span>{bullet}</span>
                 </li>
               ))}
@@ -808,10 +856,12 @@ export default function WebinarLandingPage() {
           </div>
         </section>
 
+        <WaveDivider fromColor="#0B1F3A" toColor="#F8F7FC" />
+
         {/* ============================================================ */}
         {/* 17. MEET YOUR INSTRUCTOR (LIGHT)                             */}
         {/* ============================================================ */}
-        <section className="bg-[#F8F7FC] py-10 text-[#0B1F3A] lg:py-14">
+        <section id="instructor" className="bg-[#F8F7FC] py-10 text-[#0B1F3A] lg:py-14">
           <div className={CONTAINER}>
             <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5B2D90]">
               {SECTION_17_INSTRUCTOR.label}
@@ -821,20 +871,17 @@ export default function WebinarLandingPage() {
             </h2>
 
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[260px_1fr]">
-              {/* Instructor Avatar Card */}
+              {/* Large Instructor Avatar + Credential Badges */}
               <div className="flex flex-col items-center justify-center rounded-[18px] border border-slate-200 bg-white p-6 text-center shadow-xs">
-                <div
-                  aria-hidden="true"
-                  className="flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-[#7A42BE] to-[#5B2D90] text-3xl font-extrabold text-white shadow-md"
-                >
-                  TL
-                </div>
+                <SpeakerVisualSlot size="lg" />
                 <p className="mt-4 text-base font-extrabold text-[#0B1F3A]">
                   {SECTION_3_SPEAKER.name}
                 </p>
-                <p className="mt-1 text-xs font-semibold text-[#5B2D90]">
-                  TechLearns
-                </p>
+                <div className="mt-3 flex items-center justify-center gap-2 text-[#5B2D90]">
+                  <GraduationCap className="h-4 w-4" />
+                  <Award className="h-4 w-4" />
+                  <BadgeCheck className="h-4 w-4" />
+                </div>
               </div>
 
               <div className="min-w-0 rounded-[18px] border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
@@ -886,6 +933,8 @@ export default function WebinarLandingPage() {
           </div>
         </section>
 
+        <WaveDivider fromColor="#F8F7FC" toColor="#0B1F3A" />
+
         {/* ============================================================ */}
         {/* 18. HE BUILT TECHLEARNS FROM ZERO (TIMELINE) (DARK NAVY)     */}
         {/* ============================================================ */}
@@ -896,20 +945,25 @@ export default function WebinarLandingPage() {
             </h2>
 
             <div className="mt-6 max-w-[760px] space-y-4 border-l-2 border-[#7A42BE] pl-5">
-              {SECTION_18_TIMELINE.events.map((ev, idx) => (
-                <div
-                  key={`${ev.year}-${idx}`}
-                  className="relative rounded-[18px] border border-white/10 bg-[#12294A] p-4 sm:p-5"
-                >
-                  <span className="absolute -left-[27px] top-5 h-3 w-3 rounded-full border-2 border-[#0B1F3A] bg-[#C084FC]" />
-                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#C084FC]">
-                    {ev.year}
+              {SECTION_18_TIMELINE.events.map((ev, idx) => {
+                const Icon = TIMELINE_ICONS[idx % TIMELINE_ICONS.length];
+                return (
+                  <div
+                    key={`${ev.year}-${idx}`}
+                    className="relative rounded-[18px] border border-white/10 bg-[#12294A] p-4 sm:p-5"
+                  >
+                    <span className="absolute -left-[31px] top-5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#0B1F3A] bg-[#C084FC] text-[#0B1F3A]">
+                      <Icon className="h-3 w-3" />
+                    </span>
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-[#C084FC]">
+                      {ev.year}
+                    </div>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-200 sm:text-base">
+                      {ev.text}
+                    </p>
                   </div>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-200 sm:text-base">
-                    {ev.text}
-                  </p>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="mt-6 max-w-[760px] rounded-[18px] border border-[#7A42BE]/40 bg-[#5B2D90]/20 p-5 sm:p-6">
@@ -922,6 +976,8 @@ export default function WebinarLandingPage() {
             </div>
           </div>
         </section>
+
+        <WaveDivider fromColor="#0B1F3A" toColor="#FFFFFF" />
 
         {/* ============================================================ */}
         {/* 19. TRACK RECORD THAT SPEAKS (LIGHT)                         */}
@@ -936,14 +992,20 @@ export default function WebinarLandingPage() {
             </p>
 
             <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-              {SECTION_19_TRACK_RECORD.stats.map((stat) => (
-                <div
-                  key={stat}
-                  className="min-w-0 rounded-[18px] border border-slate-200 bg-[#F8F7FC] p-4 text-sm font-semibold text-[#0B1F3A] sm:text-base"
-                >
-                  {stat}
-                </div>
-              ))}
+              {SECTION_19_TRACK_RECORD.stats.map((stat, idx) => {
+                const Icon = STAT_ICONS[idx % STAT_ICONS.length];
+                return (
+                  <div
+                    key={stat}
+                    className="flex min-w-0 items-start gap-3 rounded-[18px] border border-slate-200 bg-[#F8F7FC] p-4 text-sm font-semibold text-[#0B1F3A] transition-transform duration-200 md:hover:-translate-y-0.5 sm:text-base"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#5B2D90]/10 text-[#5B2D90]">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span>{stat}</span>
+                  </div>
+                );
+              })}
             </div>
 
             <div className="mt-6 rounded-[18px] border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
@@ -968,6 +1030,8 @@ export default function WebinarLandingPage() {
           </div>
         </section>
 
+        <WaveDivider fromColor="#FFFFFF" toColor="#0B1F3A" />
+
         {/* ============================================================ */}
         {/* 20. LEARNER STORIES (DARK NAVY)                              */}
         {/* ============================================================ */}
@@ -984,13 +1048,14 @@ export default function WebinarLandingPage() {
               {SECTION_20_STORIES.stories.map((story, idx) => (
                 <div
                   key={`${story.label}-${idx}`}
-                  className="flex min-w-0 flex-col justify-between rounded-[18px] border border-white/10 bg-[#12294A] p-5"
+                  className="flex min-w-0 flex-col justify-between rounded-[18px] border border-white/10 bg-[#12294A] p-5 transition-transform duration-200 md:hover:-translate-y-0.5"
                 >
                   <div>
                     <div className="flex items-center gap-3">
                       <div
+                        data-asset-slot={`public/images/learner-${idx + 1}.webp`}
                         aria-hidden="true"
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#5B2D90] text-xs font-extrabold text-white"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#7A42BE] to-[#5B2D90] text-xs font-extrabold text-white ring-2 ring-[#C084FC]/40"
                       >
                         {idx + 1}
                       </div>
@@ -1005,14 +1070,15 @@ export default function WebinarLandingPage() {
                   </div>
 
                   <div>
-                    <div className="mt-3 space-y-1 rounded-xl bg-[#0B1F3A] p-3 text-xs text-slate-300">
-                      <div>
+                    <div className="mt-3 space-y-1.5 rounded-xl bg-[#0B1F3A] p-3 text-xs text-slate-300">
+                      <div className="flex items-center gap-1.5">
                         <strong className="text-white">BEFORE:</strong>{" "}
-                        {story.before}
+                        <span>{story.before}</span>
                       </div>
-                      <div>
+                      <div className="flex items-center gap-1.5">
+                        <TrendingUp className="h-3.5 w-3.5 shrink-0 text-[#C084FC]" />
                         <strong className="text-[#C084FC]">AFTER:</strong>{" "}
-                        {story.after}
+                        <span>{story.after}</span>
                       </div>
                       <div>
                         <strong className="text-white">TIMELINE:</strong>{" "}
@@ -1041,6 +1107,8 @@ export default function WebinarLandingPage() {
           </div>
         </section>
 
+        <WaveDivider fromColor="#0B1F3A" toColor="#F8F7FC" />
+
         {/* ============================================================ */}
         {/* 21. THIS MASTERCLASS IS FOR YOU IF (LIGHT)                   */}
         {/* ============================================================ */}
@@ -1057,7 +1125,7 @@ export default function WebinarLandingPage() {
                     key={item}
                     className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 sm:text-base"
                   >
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#5B2D90]" />
+                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#5B2D90]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -1073,7 +1141,7 @@ export default function WebinarLandingPage() {
                       key={item}
                       className="flex items-start gap-2.5 text-sm text-slate-700 sm:text-base"
                     >
-                      <X className="mt-1 h-4 w-4 shrink-0 text-rose-500" />
+                      <XCircle className="mt-1 h-4 w-4 shrink-0 text-rose-500" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -1114,11 +1182,13 @@ export default function WebinarLandingPage() {
                       className="flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-bold text-[#0B1F3A] sm:text-base"
                     >
                       <span>{item.q}</span>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-[#5B2D90] transition-transform ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                      />
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#5B2D90]/10 text-[#5B2D90]">
+                        {isOpen ? (
+                          <Minus className="h-3.5 w-3.5" />
+                        ) : (
+                          <Plus className="h-3.5 w-3.5" />
+                        )}
+                      </span>
                     </button>
                     {isOpen && (
                       <div className="border-t border-slate-200/80 bg-white px-4 py-3.5 text-sm leading-relaxed text-slate-700 sm:text-base">
@@ -1139,6 +1209,8 @@ export default function WebinarLandingPage() {
           </div>
         </section>
 
+        <WaveDivider fromColor="#FFFFFF" toColor="#0B1F3A" />
+
         {/* ============================================================ */}
         {/* 23. YOU HAVE TWO CHOICES (DARK NAVY)                         */}
         {/* ============================================================ */}
@@ -1150,9 +1222,12 @@ export default function WebinarLandingPage() {
 
             <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="min-w-0 rounded-[18px] border border-white/10 bg-[#12294A] p-5 sm:p-6">
-                <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-300">
-                  {SECTION_23_TWO_CHOICES.choice1.heading}
-                </h3>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-300">
+                    {SECTION_23_TWO_CHOICES.choice1.heading}
+                  </h3>
+                  <ArrowRight className="h-5 w-5 text-slate-400" />
+                </div>
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-300 sm:text-base">
                   {SECTION_23_TWO_CHOICES.choice1.bullets.map((b) => (
                     <li key={b}>{b}</li>
@@ -1166,10 +1241,13 @@ export default function WebinarLandingPage() {
                 </p>
               </div>
 
-              <div className="min-w-0 rounded-[18px] border-2 border-[#7A42BE] bg-[#5B2D90]/25 p-5 sm:p-6">
-                <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#D8B4FE]">
-                  {SECTION_23_TWO_CHOICES.choice2.heading}
-                </h3>
+              <div className="min-w-0 rounded-[18px] border-2 border-[#7A42BE] bg-[#5B2D90]/25 p-5 shadow-[0_0_28px_rgba(91,45,144,0.3)] sm:p-6">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#D8B4FE]">
+                    {SECTION_23_TWO_CHOICES.choice2.heading}
+                  </h3>
+                  <TrendingUp className="h-5 w-5 text-[#C084FC]" />
+                </div>
                 <ul className="mt-3 space-y-2">
                   {SECTION_23_TWO_CHOICES.choice2.bullets.map((b) => (
                     <li
@@ -1193,10 +1271,17 @@ export default function WebinarLandingPage() {
         </section>
 
         {/* ============================================================ */}
-        {/* 24. FINAL CTA (DARK PURPLE-NAVY)                             */}
+        {/* 24. FINAL CTA (DARK PURPLE-NAVY WITH CIRCUIT & GLOW)         */}
         {/* ============================================================ */}
-        <section className="bg-gradient-to-b from-[#0B1F3A] to-[#1A143B] py-10 text-center text-white lg:py-14">
-          <div className={CONTAINER}>
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#0B1F3A] to-[#1A143B] py-12 text-center text-white lg:py-16">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#5B2D90]/35 blur-3xl"
+          />
+          <div className={`${CONTAINER} relative z-10`}>
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#5B2D90]/40 text-[#D8B4FE] ring-1 ring-[#7A42BE]/50">
+              <Rocket className="h-6 w-6" />
+            </div>
             <h2 className="mx-auto max-w-[70ch] text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
               {SECTION_24_FINAL_CTA.headline}
             </h2>
@@ -1209,6 +1294,8 @@ export default function WebinarLandingPage() {
           </div>
         </section>
 
+        <WaveDivider fromColor="#1A143B" toColor="#F8F7FC" />
+
         {/* ============================================================ */}
         {/* 25. FREE BONUSES (LIGHT)                                     */}
         {/* ============================================================ */}
@@ -1219,19 +1306,25 @@ export default function WebinarLandingPage() {
             </h2>
 
             <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
-              {SECTION_25_BONUSES.items.map((item) => (
-                <div
-                  key={item}
-                  className="flex min-w-0 items-center gap-3 rounded-[18px] border border-slate-200 bg-white p-4 shadow-xs"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#5B2D90]/10 text-[#5B2D90]">
-                    <Gift className="h-5 w-5" />
-                  </span>
-                  <span className="text-sm font-bold text-[#0B1F3A] sm:text-base">
-                    {item}
-                  </span>
-                </div>
-              ))}
+              {SECTION_25_BONUSES.items.map((item, idx) => {
+                const Icon = BONUS_ICONS[idx % BONUS_ICONS.length];
+                return (
+                  <div
+                    key={item}
+                    className="flex min-w-0 items-center gap-3.5 rounded-[18px] border border-slate-200 bg-white p-4 shadow-xs transition-transform duration-200 md:hover:-translate-y-0.5"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7A42BE]/15 to-[#5B2D90]/15 text-[#5B2D90]">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <Gift className="h-4 w-4 shrink-0 text-[#7A42BE]" />
+                      <span className="text-sm font-bold text-[#0B1F3A] sm:text-base">
+                        {item}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
             <p className="mt-4 text-sm italic text-slate-600">
@@ -1254,18 +1347,23 @@ export default function WebinarLandingPage() {
             </h2>
 
             <ul className="mt-5 grid grid-cols-1 gap-3 rounded-[18px] border border-slate-200 bg-[#F8F7FC] p-5 md:grid-cols-2">
-              {SECTION_26_TRUST.items.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 sm:text-base"
-                >
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-[#5B2D90]" />
-                  <span>{item}</span>
-                </li>
-              ))}
+              {SECTION_26_TRUST.items.map((item, idx) => {
+                const Icon = TRUST_ICONS[idx % TRUST_ICONS.length];
+                return (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 sm:text-base"
+                  >
+                    <Icon className="mt-1 h-4 w-4 shrink-0 text-[#5B2D90]" />
+                    <span>{item}</span>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>
+
+        <WaveDivider fromColor="#FFFFFF" toColor="#0B1F3A" />
 
         {/* ============================================================ */}
         {/* 27. SECURE YOUR SEAT NOW (DARK NAVY)                         */}
@@ -1280,20 +1378,26 @@ export default function WebinarLandingPage() {
             </h2>
 
             <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
-              {SECTION_27_SECURE_SEAT.steps.map((step) => (
-                <div
-                  key={step.title}
-                  className="flex min-w-0 items-start gap-3 rounded-[18px] border border-white/10 bg-[#12294A] p-4 lg:flex-col"
-                >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#5B2D90] text-xs font-extrabold text-white">
-                    {step.num}
-                  </span>
-                  <p className="text-sm leading-relaxed text-slate-200">
-                    <strong className="text-white">{step.title}</strong>{" "}
-                    {step.body}
-                  </p>
-                </div>
-              ))}
+              {SECTION_27_SECURE_SEAT.steps.map((step, idx) => {
+                const Icon = SEAT_STEP_ICONS[idx % SEAT_STEP_ICONS.length];
+                return (
+                  <div
+                    key={step.title}
+                    className="flex min-w-0 items-start gap-3 rounded-[18px] border border-white/10 bg-[#12294A] p-4 lg:flex-col"
+                  >
+                    <div className="flex w-full items-center justify-between gap-2">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#5B2D90] text-xs font-extrabold text-white">
+                        {step.num}
+                      </span>
+                      <Icon className="h-4 w-4 text-[#C084FC]" />
+                    </div>
+                    <p className="text-sm leading-relaxed text-slate-200">
+                      <strong className="text-white">{step.title}</strong>{" "}
+                      {step.body}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
 
             <div className="mt-6 max-w-[420px]">
@@ -1305,6 +1409,8 @@ export default function WebinarLandingPage() {
           </div>
         </section>
 
+        <WaveDivider fromColor="#0B1F3A" toColor="#F8F7FC" />
+
         {/* ============================================================ */}
         {/* 28. REGISTRATION FORM SECTION (LIGHT)                        */}
         {/* ============================================================ */}
@@ -1314,9 +1420,15 @@ export default function WebinarLandingPage() {
         >
           <div className={CONTAINER}>
             <div className="mx-auto max-w-[540px]">
-              <span className="inline-block rounded-full bg-[#5B2D90]/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5B2D90]">
-                {SECTION_28_FORM.tag}
-              </span>
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-block rounded-full bg-[#5B2D90]/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5B2D90]">
+                  {SECTION_28_FORM.tag}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B2D90]">
+                  <GitBranch className="h-3.5 w-3.5" />
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                </span>
+              </div>
               <h2 className="mt-2 text-[clamp(1.375rem,3vw,2.125rem)] font-extrabold leading-tight">
                 {SECTION_28_FORM.title}
               </h2>
@@ -1326,8 +1438,17 @@ export default function WebinarLandingPage() {
               </div>
             </div>
 
-            <footer className="mt-10 border-t border-slate-200 pt-5 text-center text-xs text-slate-500 sm:text-sm">
-              {SECTION_27_SECURE_SEAT.footer}
+            <footer className="mt-10 flex flex-col items-center gap-3 border-t border-slate-200 pt-6 text-center text-xs text-slate-500 sm:text-sm">
+              {/* TechLearns Logo Slot */}
+              <div
+                data-asset-slot="public/images/techlearns-logo.webp"
+                role="img"
+                aria-label="TechLearns Logo"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#7A42BE] to-[#0B1F3A] text-xs font-extrabold text-white shadow-xs"
+              >
+                TL
+              </div>
+              <p>{SECTION_27_SECURE_SEAT.footer}</p>
             </footer>
           </div>
         </section>
