@@ -19,10 +19,28 @@ import {
   Tag,
   Zap,
   Code2,
-  Clock,
-  ShieldCheck,
   AlertCircle,
 } from "lucide-react";
+
+interface EventData {
+  title?: string;
+  venue?: string;
+  category?: string;
+  status?: string;
+  registrationEnabled?: boolean;
+  registrationStartDate?: string;
+  registrationEndDate?: string;
+}
+
+interface SubmissionPass {
+  candidateName: string;
+  email: string;
+  phone: string;
+  eventTitle: string;
+  eventCode: string;
+  seatId: string;
+  registeredAt: string;
+}
 import { API_BASE } from "../../../admin/admin-api";
 import { z } from "zod";
 import { detectRegistrationSource, getUtmParameters } from "@/lib/detectRegistrationSource";
@@ -92,7 +110,7 @@ export default function EventRegistrationFloatingPage({
   const router = useRouter();
 
   // Event State
-  const [eventData, setEventData] = useState<any>(null);
+  const [eventData, setEventData] = useState<EventData | null>(null);
   const [loadingEvent, setLoadingEvent] = useState<boolean>(true);
   const [eventError, setEventError] = useState<string>("");
 
@@ -130,9 +148,9 @@ export default function EventRegistrationFloatingPage({
             setEventError("Registration deadline for this event has passed.");
           }
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         if (isMounted) {
-          setEventError(err.message || "Event not found or unavailable.");
+          setEventError(err instanceof Error ? err.message : "Event not found or unavailable.");
         }
       } finally {
         if (isMounted) {
@@ -155,21 +173,13 @@ export default function EventRegistrationFloatingPage({
   const [phone, setPhone] = useState<string>("");
   const [experience, setExperience] = useState<string>("");
   const [consent, setConsent] = useState<boolean>(true);
-  const [regSource, setRegSource] = useState<string>("website");
-
-  // Automatically detect referral / campaign source (Facebook, LinkedIn, Instagram, etc.)
-  useEffect(() => {
-    const detected = detectRegistrationSource();
-    if (detected) {
-      setRegSource(detected);
-    }
-  }, []);
+  const [regSource] = useState<string>(() => detectRegistrationSource() || "website");
 
   // Status & Validation
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
-  const [submissionPass, setSubmissionPass] = useState<any>(null);
+  const [submissionPass, setSubmissionPass] = useState<SubmissionPass | null>(null);
   const [isPassCopied, setIsPassCopied] = useState<boolean>(false);
 
   // Copy Pass Handlers
@@ -221,7 +231,7 @@ export default function EventRegistrationFloatingPage({
 
     if (!parseResult.success) {
       const fieldErrors: Record<string, string> = {};
-      parseResult.error.issues.forEach((err: any) => {
+      parseResult.error.issues.forEach((err) => {
         const fieldName = String(err.path[0]);
         if (!fieldErrors[fieldName]) {
           fieldErrors[fieldName] = err.message;
@@ -296,8 +306,8 @@ export default function EventRegistrationFloatingPage({
         }),
       });
       setIsSubmitted(true);
-    } catch (err: any) {
-      setErrors({ form: err.message || "Network error. Please try again." });
+    } catch (err: unknown) {
+      setErrors({ form: err instanceof Error ? err.message : "Network error. Please try again." });
     } finally {
       setIsSubmitting(false);
     }
